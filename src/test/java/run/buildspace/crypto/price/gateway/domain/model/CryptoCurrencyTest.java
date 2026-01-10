@@ -10,17 +10,17 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @Execution(ExecutionMode.CONCURRENT)
-class CurrencyTest {
+class CryptoCurrencyTest {
 
     @Test
     void validArgumentsTest() {
-        assertNotNull(Currency.builder().symbol("BTC").name("Bitcoin").build());
+        assertNotNull(CryptoCurrency.builder().id("BTC").name("Bitcoin").build());
     }
 
     @Test
     void mandatoryParameterMissingTest(){
-        Currency.CurrencyBuilder builder = Currency.builder().name("Bitcoin");
+        CryptoCurrency.CryptoCurrencyBuilder builder = CryptoCurrency.builder().name("Bitcoin");
         MandatoryParameterException  mpe = assertThrows(MandatoryParameterException.class, builder::build);
-        assertEquals("symbol must be informed", mpe.getMessage());
+        assertEquals("id must be informed", mpe.getMessage());
     }
 }

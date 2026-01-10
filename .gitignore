@@ -36,6 +36,8 @@ build/
 *.iml
 *.ipr
 out/
+!**/adapters/out/
+!**/ports/out/
 
 # IDE - Eclipse
 .apt_generated

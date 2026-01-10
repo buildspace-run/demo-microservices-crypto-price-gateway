@@ -6,9 +6,9 @@ import run.buildspace.crypto.price.gateway.domain.exceptions.MandatoryParameterE
 import java.io.Serializable;
 
 @Builder
-public record Currency(String symbol, String name) implements Serializable {
-    public Currency {
-        validate("symbol", symbol);
+public record CryptoCurrency(String id, String name) implements Serializable {
+    public CryptoCurrency {
+        validate("id", id);
         validate("name", name);
     }
 
